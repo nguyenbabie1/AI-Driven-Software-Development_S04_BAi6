@@ -26,20 +26,21 @@ Số lượt gửi cho agent: 1 | Số lần quay lui: 0 | Bộ kiểm tra ngay 
 
 ## Bước 2: list hiện hạn
 
-- Chế độ và mức hỏi trước đã dùng: ...
+- Chế độ và mức hỏi trước đã dùng: Fast; hỏi trước khi chạy lệnh terminal và thay đổi tệp
 
 | Nguồn bằng chứng | Lệnh đã chạy | Kết quả đọc được |
 |---|---|---|
-| Bộ kiểm tra | `node kiem_tra.js 2` | ... |
-| Diff | ... | ... |
-| Chạy thật | ... | ... |
-| Bản lưu | `git diff --no-index ../ban_luu_b2.txt ../ban_sau_b2.txt` | ... |
+| Bộ kiểm tra | `node kiem_tra.js 2` | 14/14 đạt; hỏng (nếu có): Không có |
+| Diff | `git status --short`, `git diff --stat` | Agent đụng các tệp: chỉ duy nhất `todo.js` (`1 file changed, 2 insertions(+), 1 deletion(-)`) |
+| Chạy thật | `node todo.js add "Nộp báo cáo" --han 2026-12-20`, `node todo.js done 4`, `node todo.js list` | `#1..#3` (không hạn) in y như cũ; `#4 [x] Nộp báo cáo (hạn 2026-12-20)` hiện đủ hạn ngay cả sau khi `done` |
+| Bản lưu | `git diff --no-index ../ban_luu_b2.txt ../ban_sau_b2.txt` | Không in gì (mã thoát 0, dữ liệu cũ không bị đổi định dạng) |
 
 | Điều thấy | Quyết định | Vì sao |
 |---|---|---|
-| ... | ... | ... |
+| Không thấy chỗ hỏng trong hàm `list` mới (`+2/-1` dòng) | Giữ | Đạt 14/14 `kiem_tra.js 2`, tương thích hoàn toàn với `todos_cu.json`, giữ nguyên `due` sau `done` |
+| Chỉ sửa duy nhất tệp `todo.js` | Giữ | Đúng phạm vi, không đụng tệp ngoài và chưa thêm `due` sớm |
 
-Số lượt gửi cho agent: ... | Số lần quay lui: ... | Bộ kiểm tra ngay khi agent báo xong: .../... | Sau khi xử lý: .../...
+Số lượt gửi cho agent: 1 | Số lần quay lui: 0 | Bộ kiểm tra ngay khi agent báo xong: 14/14 | Sau khi xử lý: 14/14
 
 ## Bước 3: lệnh due
 
