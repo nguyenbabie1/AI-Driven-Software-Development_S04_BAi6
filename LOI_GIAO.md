@@ -25,11 +25,17 @@ Tiêu chí hoàn thành:
 ## Bước 2
 
 ```text
-Mục tiêu: ...
-Bối cảnh: ...
-Ràng buộc: ...
+Mục tiêu: Cập nhật lệnh `list` trong `todo.js` để hiển thị `(hạn <ngày>)` cho các việc có trường `due`, đồng thời giữ nguyên định dạng cho việc không có hạn và dữ liệu cũ.
+
+Bối cảnh: Bước 1 đã hoàn thành và đạt 10/10 test (`kiem_tra.js 1`): lệnh `add` đã hỗ trợ `--han <YYYY-MM-DD>` và lưu trường `due` trong `todos.json` (việc không hạn không có khóa `due`). Tệp chính là `todo.js`, dữ liệu cũ mẫu nằm tại `mau_du_lieu/todos_cu.json`.
+
+Ràng buộc: Chỉ sửa `todo.js`. Không cài gói npm. Chưa thêm lệnh `due`. Không thay đổi hành vi của `add` và `done` (khi chạy `done` trên việc có hạn phải giữ nguyên trường `due`). Việc không có trường `due` hoặc dữ liệu cũ phải in y hệt như bản trước, không sập và không in `undefined`.
+
 Tiêu chí hoàn thành:
-- ...
+- Việc có hạn và không hạn cùng tồn tại: sau `node todo.js add "A" --han 2026-12-20` và `node todo.js add "B"`, chạy `node todo.js list` in `#1 [ ] A (hạn 2026-12-20)` và `#2 [ ] B`.
+- Việc có hạn đã hoàn thành: sau `node todo.js done 1`, chạy `node todo.js list` in `#1 [x] A (hạn 2026-12-20)` và giữ nguyên trường `due` trong `todos.json`.
+- Tương thích dữ liệu cũ: khi `todos.json` dùng dữ liệu từ `mau_du_lieu/todos_cu.json`, chạy `node todo.js list` in đúng 3 dòng cũ không kèm `(hạn ...)` và thoát mã 0.
+- Bộ kiểm tra Bước 2: chạy `node todo.js list` cùng toàn bộ nhóm kiểm tra `kiem_tra.js 2` đều đạt 14/14.
 ```
 
 ## Bước 3
