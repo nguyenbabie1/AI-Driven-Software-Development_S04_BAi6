@@ -77,9 +77,34 @@ function done(args) {
   console.log(`Đã xong #${task.id}: ${task.title}`);
 }
 
+function todayDate() {
+  const d = new Date();
+  const p = n => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+}
+
+function due(args) {
+  const target = args[0] === undefined ? todayDate() : args[0];
+  if (!isValidDate(target)) {
+    fail(`Ngày không hợp lệ: "${target}". Dùng định dạng YYYY-MM-DD có thật trên lịch.`);
+  }
+  const data = load();
+  const matched = data.tasks
+    .filter(t => !t.done && typeof t.due === 'string' && t.due <= target)
+    .sort((a, b) => a.due.localeCompare(b.due) || a.id - b.id);
+  if (matched.length === 0) {
+    console.log('Không có việc đến hạn.');
+    return;
+  }
+  for (const t of matched) {
+    const overdue = t.due < target ? ', quá hạn' : '';
+    console.log(`#${t.id} [ ] ${t.title} (hạn ${t.due}${overdue})`);
+  }
+}
+
 const [command, ...args] = process.argv.slice(2);
-const commands = { add, list, done };
+const commands = { add, list, done, due };
 if (!commands[command]) {
-  fail('Cách dùng: node todo.js add "<tên việc>" | list | done <số>');
+  fail('Cách dùng: node todo.js add "<tên việc>" [--han YYYY-MM-DD] | list | done <số> | due [YYYY-MM-DD]');
 }
 commands[command](args);
