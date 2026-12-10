@@ -41,9 +41,16 @@ Tiêu chí hoàn thành:
 ## Bước 3
 
 ```text
-Mục tiêu: ...
-Bối cảnh: ...
-Ràng buộc: ...
+Mục tiêu: Thêm lệnh `due [<ngày>]` vào `todo.js` để in các việc chưa xong có hạn nhỏ hơn hoặc bằng `<ngày>` (mặc định là ngày hôm nay của máy), xếp theo hạn tăng dần (cùng hạn thì số nhỏ trước) và đánh dấu quá hạn.
+
+Bối cảnh: Bước 1 và Bước 2 đã hoàn thành và đạt 14/14 test (`kiem_tra.js 2`): `todo.js` đã có hàm kiểm tra ngày `isValidDate`, lệnh `add` hỗ trợ `--han <YYYY-MM-DD>` lưu trường `due`, và lệnh `list` hiển thị `(hạn <ngày>)` cho việc có hạn. Dữ liệu lưu trong `todos.json`.
+
+Ràng buộc: Chỉ sửa `todo.js`. Không cài gói npm. Lệnh `due` chỉ đọc, tuyệt đối không ghi `todos.json`. Không đưa `<ngày>` phải dùng ngày hôm nay theo giờ địa phương của máy (không dùng `toISOString` gây lệch UTC). Chỉ gắn `, quá hạn` cho việc có hạn nhỏ hơn hẳn `<ngày>` (hạn bằng `<ngày>` không gắn). Khi `<ngày>` sai định dạng hoặc không có thật phải in đúng một dòng lý do ra stderr và thoát mã 1. Giữ nguyên `add`, `list`, `done`.
+
 Tiêu chí hoàn thành:
-- ...
+- Lọc, sắp xếp và gắn quá hạn: `node todo.js due 2026-12-20` chỉ in các việc chưa xong có `due <= 2026-12-20`, xếp theo `due` tăng dần rồi theo `id` tăng dần; việc có `due < 2026-12-20` in `#<id> [ ] <tên> (hạn <due>, quá hạn)`, việc bằng in `#<id> [ ] <tên> (hạn <due>)`.
+- Loại việc đã xong và việc không có hạn: `node todo.js due 2026-12-31` không in việc có `done: true` hay việc không có trường `due`.
+- Không có việc nào phù hợp: `node todo.js due 2026-12-01` (khi mọi hạn đều lớn hơn) in đúng `Không có việc đến hạn.` và thoát mã 0.
+- Mặc định ngày hôm nay và chỉ đọc: `node todo.js due` lọc theo ngày hôm nay của máy và nội dung `todos.json` giữ nguyên không đổi.
+- Ngày không hợp lệ: `node todo.js due 2026-13-40` và `node todo.js due abc` đều in đúng một dòng lý do ra stderr và thoát mã 1.
 ```
