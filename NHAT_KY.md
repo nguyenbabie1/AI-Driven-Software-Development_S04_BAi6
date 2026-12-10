@@ -1,27 +1,28 @@
 # Nhật ký Bài tổng hợp: hạn của việc
 
-- Họ tên: ...
-- Lớp: ...
-- Ngày làm: ...
+- Họ tên: Đoàn Trung Nguyên
+- Lớp: HN-KS24-CNTT4
+- Ngày làm: 10/12/2026
 
 Mỗi bước điền một khối. Cột "Quyết định" chỉ ghi Giữ, Sửa hoặc Loại bỏ. Nếu không thấy chỗ hỏng, ghi một dòng "Không thấy chỗ hỏng" kèm bằng chứng.
 
 ## Bước 1: add có hạn
 
-- Chế độ và mức hỏi trước đã dùng: ...
+- Chế độ và mức hỏi trước đã dùng: Fast; hỏi trước khi chạy lệnh terminal và thay đổi tệp
 
 | Nguồn bằng chứng | Lệnh đã chạy | Kết quả đọc được |
 |---|---|---|
-| Bộ kiểm tra | `node kiem_tra.js 1` | .../... đạt; hỏng (nếu có): ... |
-| Diff | `git status --short`, `git diff --stat` | Agent đụng các tệp: ... |
-| Chạy thật | ... | ... |
-| Bản lưu | `git diff --no-index ../ban_luu_b1.txt ../ban_sau_b1.txt` | ... |
+| Bộ kiểm tra | `node kiem_tra.js 1` | 10/10 đạt; hỏng (nếu có): Không có |
+| Diff | `git status --short`, `git diff --stat` | Agent đụng các tệp: chỉ duy nhất `todo.js` (`1 file changed, 26 insertions(+), 2 deletions(-)`) |
+| Chạy thật | `node todo.js add "Nộp báo cáo" --han 2026-12-20`, `node todo.js add "Ngày sai" --han 2026-02-30` | Lệnh 1 in `Đã thêm #4: Nộp báo cáo (hạn 2026-12-20)`; lệnh 2 in 1 dòng `Ngày hạn không hợp lệ: "2026-02-30"...` và thoát mã 1 |
+| Bản lưu | `git diff --no-index ../ban_luu_b1.txt ../ban_sau_b1.txt` | Không in gì (mã thoát 0, hai bản giống hệt nhau trên dữ liệu cũ) |
 
 | Điều thấy | Quyết định | Vì sao |
 |---|---|---|
-| ... | ... | ... |
+| Không thấy chỗ hỏng trong hàm `isValidDate` và `add` có `--han` | Giữ | Đạt 10/10 `kiem_tra.js 1`, chặn được ngày giả `2026-02-30`, việc không `--han` không có khóa `due`, bản lưu dữ liệu cũ không đổi |
+| Diff chỉ thay đổi duy nhất tệp `todo.js` (`+26/-2` dòng) | Giữ | Đúng ràng buộc chỉ sửa `todo.js`, không đụng `list` hay tệp khác |
 
-Số lượt gửi cho agent: ... | Số lần quay lui: ... | Bộ kiểm tra ngay khi agent báo xong: .../... | Sau khi xử lý: .../...
+Số lượt gửi cho agent: 1 | Số lần quay lui: 0 | Bộ kiểm tra ngay khi agent báo xong: 10/10 | Sau khi xử lý: 10/10
 
 ## Bước 2: list hiện hạn
 
